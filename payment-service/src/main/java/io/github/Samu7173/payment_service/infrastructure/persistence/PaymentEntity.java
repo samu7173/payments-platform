@@ -1,6 +1,6 @@
 package io.github.Samu7173.payment_service.infrastructure.persistence;
 
-import io.github.Samu7173.payment_service.domain.PaymentStatus;
+import io.github.Samu7173.payment_service.domain.model.PaymentStatus;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;

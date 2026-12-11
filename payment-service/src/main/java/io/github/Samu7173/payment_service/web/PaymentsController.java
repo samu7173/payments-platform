@@ -1,6 +1,6 @@
 package io.github.Samu7173.payment_service.web;
 
-import io.github.Samu7173.payment_service.domain.Payment;
+import io.github.Samu7173.payment_service.domain.model.Payment;
 import io.github.Samu7173.payment_service.generated.api.PaymentsApi;
 import io.github.Samu7173.payment_service.generated.model.CreatePaymentRequest;
 import io.github.Samu7173.payment_service.generated.model.PaymentResponse;

@@ -1,7 +1,7 @@
 package io.github.Samu7173.payment_service.mapper;
 
-import io.github.Samu7173.payment_service.domain.Payment;
-import io.github.Samu7173.payment_service.domain.PaymentStatus;
+import io.github.Samu7173.payment_service.domain.model.Payment;
+import io.github.Samu7173.payment_service.domain.model.PaymentStatus;
 import io.github.Samu7173.payment_service.generated.model.CreatePaymentRequest;
 import io.github.Samu7173.payment_service.generated.model.PaymentResponse;
 import org.mapstruct.Mapper;

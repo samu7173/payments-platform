@@ -58,10 +58,9 @@ Rules per layer:
 
 The code does not match the target layout yet. Pending refactors, in order:
 
-1. Move `domain/Payment` and `PaymentStatus` to `domain/model/`.
-2. Add the input port `CreatePaymentUseCase` and move `service/CreatePaymentService` to `application/service/`.
-3. Move `web/`, `mapper/` and `config/` under `infrastructure/`.
-4. **Reconstituting the aggregate**: `PaymentRepositoryAdapter.toDomain` currently calls the `Payment` constructor (which generates a new id and timestamps) and then overwrites them with setters. Replace this with a static factory such as `Payment.restore(...)` that rebuilds an existing payment without generating values, and remove the public setters from the domain.
+1. Add the input port `CreatePaymentUseCase` and move `service/CreatePaymentService` to `application/service/`.
+2. Move `web/`, `mapper/` and `config/` under `infrastructure/`.
+3. **Reconstituting the aggregate**: `PaymentRepositoryAdapter.toDomain` currently calls the `Payment` constructor (which generates a new id and timestamps) and then overwrites them with setters. Replace this with a static factory such as `Payment.restore(...)` that rebuilds an existing payment without generating values, and remove the public setters from the domain.
 
 Do each refactor in its own small step. Run `./mvnw clean verify` after each step. Do not change behaviour while you move code.
 

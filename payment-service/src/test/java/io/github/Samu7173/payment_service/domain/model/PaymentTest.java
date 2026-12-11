@@ -1,4 +1,4 @@
-package io.github.Samu7173.payment_service.domain;
+package io.github.Samu7173.payment_service.domain.model;
 
 import org.junit.jupiter.api.Test;
 

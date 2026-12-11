@@ -1,7 +1,7 @@
 package io.github.Samu7173.payment_service.infrastructure.persistence;
 
-import io.github.Samu7173.payment_service.domain.Payment;
-import io.github.Samu7173.payment_service.domain.PaymentStatus;
+import io.github.Samu7173.payment_service.domain.model.Payment;
+import io.github.Samu7173.payment_service.domain.model.PaymentStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;

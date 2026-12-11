@@ -1,7 +1,7 @@
 package io.github.Samu7173.payment_service.domain.event;
 
-import io.github.Samu7173.payment_service.domain.Payment;
-import io.github.Samu7173.payment_service.domain.PaymentStatus;
+import io.github.Samu7173.payment_service.domain.model.Payment;
+import io.github.Samu7173.payment_service.domain.model.PaymentStatus;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;

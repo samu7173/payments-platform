@@ -1,6 +1,6 @@
 package io.github.Samu7173.payment_service.infrastructure.persistence;
 
-import io.github.Samu7173.payment_service.domain.Payment;
+import io.github.Samu7173.payment_service.domain.model.Payment;
 import io.github.Samu7173.payment_service.domain.event.PaymentCreated;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
