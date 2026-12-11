@@ -44,17 +44,16 @@ public class PaymentRepositoryAdapter implements PaymentRepository {
     }
 
     private Payment toDomain(PaymentEntity entity) {
-        Payment payment = new Payment(
+        return Payment.restore(
+                entity.getId(),
                 entity.getSourceAccountId(),
                 entity.getDestinationAccountId(),
                 entity.getAmount(),
-                entity.getDescription()
+                entity.getCurrency(),
+                entity.getDescription(),
+                entity.getStatus(),
+                entity.getCreatedAt(),
+                entity.getUpdatedAt()
         );
-        payment.setId(entity.getId());
-        payment.setCurrency(entity.getCurrency());
-        payment.setStatus(entity.getStatus());
-        payment.setCreatedAt(entity.getCreatedAt());
-        payment.setUpdatedAt(entity.getUpdatedAt());
-        return payment;
     }
 }

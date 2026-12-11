@@ -9,6 +9,8 @@ import org.springframework.boot.jpa.test.autoconfigure.TestEntityManager;
 import org.springframework.context.annotation.Import;
 
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -62,5 +64,36 @@ class PaymentRepositoryAdapterTest {
         assertNotNull(retrievedPayment.getCreatedAt());
         assertNotNull(retrievedPayment.getUpdatedAt());
         assertEquals(retrievedPayment.getCreatedAt(), retrievedPayment.getUpdatedAt());
+    }
+
+    @Test
+    void findByIdRestoresStoredIdTimestampsAndStatusWithoutGeneratingNewValues() {
+        UUID id = UUID.randomUUID();
+        // Microsecond precision: the column is timestamp(6).
+        OffsetDateTime createdAt = OffsetDateTime.of(2024, 1, 15, 10, 30, 0, 123_456_000, ZoneOffset.UTC);
+        OffsetDateTime updatedAt = OffsetDateTime.of(2024, 1, 16, 8, 0, 0, 654_321_000, ZoneOffset.UTC);
+
+        PaymentEntity entity = new PaymentEntity();
+        entity.setId(id);
+        entity.setSourceAccountId(UUID.randomUUID());
+        entity.setDestinationAccountId(UUID.randomUUID());
+        entity.setAmount(new BigDecimal("75.25"));
+        entity.setCurrency("EUR");
+        entity.setDescription("Stored payment");
+        entity.setStatus(PaymentStatus.PROCESSING);
+        entity.setCreatedAt(createdAt);
+        entity.setUpdatedAt(updatedAt);
+        entityManager.persistAndFlush(entity);
+        entityManager.clear();
+
+        Payment restored = paymentRepositoryAdapter.findById(id).orElseThrow();
+
+        assertEquals(id, restored.getId());
+        // isEqual compares the instant: the database may return a different offset.
+        assertTrue(createdAt.isEqual(restored.getCreatedAt()),
+                () -> "createdAt expected " + createdAt + " but was " + restored.getCreatedAt());
+        assertTrue(updatedAt.isEqual(restored.getUpdatedAt()),
+                () -> "updatedAt expected " + updatedAt + " but was " + restored.getUpdatedAt());
+        assertEquals(PaymentStatus.PROCESSING, restored.getStatus());
     }
 }

@@ -60,7 +60,7 @@ The code does not match the target layout yet. Pending refactors, in order:
 
 1. Add the input port `CreatePaymentUseCase` and move `service/CreatePaymentService` to `application/service/`.
 2. Move `web/`, `mapper/` and `config/` under `infrastructure/`.
-3. **Reconstituting the aggregate**: `PaymentRepositoryAdapter.toDomain` currently calls the `Payment` constructor (which generates a new id and timestamps) and then overwrites them with setters. Replace this with a static factory such as `Payment.restore(...)` that rebuilds an existing payment without generating values, and remove the public setters from the domain.
+3. **Description length invariant**: the `Payment` invariants below say `description` ≤ 255 characters when present, but `Payment` does not check it yet. Add the check to the shared validation (so both the constructor and `Payment.restore(...)` enforce it) and add tests in `PaymentTest` for 255 characters (accepted) and 256 characters (rejected).
 
 Do each refactor in its own small step. Run `./mvnw clean verify` after each step. Do not change behaviour while you move code.
 
