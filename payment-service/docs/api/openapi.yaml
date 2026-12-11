@@ -1,0 +1,147 @@
+openapi: 3.0.3
+
+info:
+  title: Payment Service API
+  version: 1.0.0
+  description: API for creating and managing payments within the banking platform.
+
+paths:
+  /payments:
+    post:
+      summary: Create a payment
+      description: Creates a new payment order between two accounts within the banking platform.
+      operationId: createPayment
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentRequest'
+
+      responses:
+        '201':
+          description: Payment created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentResponse'
+
+        '400':
+          description: Invalid payment request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    CreatePaymentRequest:
+      type: object
+      required:
+        - sourceAccountId
+        - destinationAccountId
+        - amount
+      properties:
+        sourceAccountId:
+          type: string
+          format: uuid
+          description: UUID of the account from which the payment originates.
+
+        destinationAccountId:
+          type: string
+          format: uuid
+          description: UUID of the account receiving the payment.
+
+        amount:
+          type: number
+          format: bigdecimal
+          exclusiveMinimum: true
+          minimum: 0
+          multipleOf: 0.01
+          description: Payment amount in EUR. Must be greater than zero and have at most two decimal places.
+
+        description:
+          type: string
+          maxLength: 255
+          description: Optional description associated with the payment.
+
+    PaymentResponse:
+      type: object
+      required:
+        - id
+        - sourceAccountId
+        - destinationAccountId
+        - amount
+        - currency
+        - status
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique UUID generated for the payment.
+
+        sourceAccountId:
+          type: string
+          format: uuid
+          description: UUID of the source account.
+
+        destinationAccountId:
+          type: string
+          format: uuid
+          description: UUID of the destination account.
+
+        amount:
+          type: number
+          format: bigdecimal
+          description: Payment amount in EUR.
+
+        currency:
+          type: string
+          enum:
+            - EUR
+          description: Payment currency.
+
+        description:
+          type: string
+          maxLength: 255
+          description: Optional description associated with the payment.
+
+        status:
+          $ref: '#/components/schemas/PaymentStatus'
+
+        createdAt:
+          type: string
+          format: date-time
+          description: Timestamp when the payment was created.
+
+        updatedAt:
+          type: string
+          format: date-time
+          description: Timestamp when the payment was last updated.
+
+    PaymentStatus:
+      type: string
+      enum:
+        - PENDING
+        - PROCESSING
+        - COMPLETED
+        - FAILED
+        - CANCELLED
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Machine-readable error code.
+
+        message:
+          type: string
+          description: Human-readable description of the error.
